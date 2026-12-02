@@ -3,7 +3,7 @@
 //
 // Text fields may contain inline HTML (links, <strong>); the pages insert them as such.
 
-const UPDATED = '25 November 2026';
+const UPDATED = '2 December 2026';
 const AUTHOR = 'Zoltan Demant';
 const CONTACT = 'info@progression.app';
 const CONTACT_LINK = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
@@ -91,10 +91,12 @@ const PROCESSORS = {
     region: 'Your board is stored in Belgium, in Firebase\'s europe-west1 region. Sign-in and push ' +
             'messages run on Google\'s global systems, which may process data in the United States ' +
             'and other countries.',
-    receives: 'Your board: the items you add, with their photos, checklists, dates and assignees, the ' +
-              'board\'s name, and the name you give yourself. A random identifier for your install and ' +
-              'a push token for your phone. If you keep your board with Google, your Google name, ' +
-              'email address and profile picture link.',
+    receives: 'Once you sign in with Google to back up or share your board: your board, meaning the ' +
+              'items you add, with their photos, checklists, dates and assignees, the board\'s name, ' +
+              'and the name you give yourself, together with your Google name, email address and ' +
+              'profile picture link. Before you sign in, none of that leaves your phone. A random ' +
+              'Firebase identifier for your install and a push token for your phone are registered ' +
+              'with Firebase\'s push service from the first launch.',
     why: 'To store your board, keep two phones in step, restore your board on a new phone, and tell ' +
          'your partner about an item.',
     basis: 'Your board, account and push token are processed to provide the app you asked for. A ' +
@@ -102,14 +104,14 @@ const PROCESSORS = {
            '24 hours. Everything else stays until you delete it.',
     deletes: {
       what: 'Your board and account — your items, photos, name, push token, and the Google account ' +
-            'details your board is kept with',
+            'details you signed in with',
       who: 'Google, on my behalf',
       when: 'Delete account in Settings removes them at once. If you ask me, I delete them within ' +
             '30 days. Things you shared stay with your partner',
     },
     fields: [
-      { key: 'email', label: 'The Google email your board is kept with', hint: 'This is how I find ' +
-        'your board. It is the address shown beside "Kept with" in Settings.' },
+      { key: 'email', label: 'The Google email you signed in with', hint: 'This is how I find ' +
+        'your board. It is the address Settings shows under "Backed up".' },
     ],
     rights: 'your board and your account',
   },
@@ -524,23 +526,29 @@ const APPS = {
     account: true,
     processors: ['firebase'],
     recipients: ['googlespeech'],
-    lede: 'Unlike my other apps, Skata stores what you add on a server, because that is what lets two ' +
-          'phones share a board and what brings a board back on a new phone. This policy explains ' +
-          'what is stored, who can see it, and how to delete it.',
-    localIntro: '<p>Most of Skata lives on the server, as described below. Only these things stay on ' +
-                'your phone alone:</p>',
+    lede: 'Skata keeps what you add on your phone until you sign in with Google. After that it stores ' +
+          'your board on a server, because that is what lets two phones share a board and what brings ' +
+          'a board back on a new phone. This policy explains what is stored, who can see it, and how ' +
+          'to delete it.',
+    localIntro: '<p>Until you sign in with Google, everything in Skata stays on your phone and is not ' +
+                'sent to me. What you say to the mic is the one exception, described below. Here is ' +
+                'what stays:</p>',
     local: [
+      'Your board, items and photos. Signing in is what sends them to the server, so using Skata alone ' +
+        'never does.',
       'Your settings, such as the look you picked.',
-      'The reminders set on your phone, and an offline copy of your board.',
+      'The reminders set on your phone.',
+      'Once you have signed in, an offline copy of your board, so it keeps working without a connection.',
     ],
-    localOutro: '<p>Android\'s device backup is switched off for Skata. Your phone\'s backup holds no ' +
-                'copy of it.</p>',
+    localOutro: '<p>Android\'s device backup is switched off for Skata, so your Google account holds no ' +
+                'copy of it. A board you never signed in with goes when you uninstall Skata, and I cannot ' +
+                'get it back.</p>',
     sections: [{
       title: 'Your account',
-      body: 'You do not need to sign up to use Skata alone. The app creates a random, anonymous ' +
-            'identifier for your install and stores your board under it. To share a board, you keep ' +
-            'it with Google. That links your Google account to the identifier, so you can sign in ' +
-            'on a new phone and get your board back.',
+      body: 'You do not need to sign up to use Skata alone, and it creates no account until you ' +
+            'sign in. To share a board, or to get it back on a new phone, you sign in with Google. ' +
+            'That moves your items and photos from your phone to a board on the server, and links ' +
+            'your Google account to it, so you can sign in on a new phone and get your board back.',
     }, {
       title: 'Who can see your board',
       body: 'Your partner sees everything on a shared board, and your name. Items you mark as private ' +
@@ -549,8 +557,9 @@ const APPS = {
             'service to their phone. Your data is encrypted in transit and at rest, but it is not ' +
             'end-to-end encrypted. As the developer, I have technical access to it.',
     }],
-    leaveIntro: 'Everything you add to Skata goes to a provider acting on my behalf. Unlike my other ' +
-                'apps, this includes what you have added.',
+    leaveIntro: 'Nothing you add leaves your phone until you sign in with Google. After that, ' +
+                'everything you add goes to a provider acting on my behalf. Unlike my other apps, ' +
+                'this includes what you have added.',
     recipientsIntro: 'One more thing goes from your phone directly to Google, if you use the mic, ' +
                      'rather than through me or anyone working for me.',
     notDo: [
@@ -559,30 +568,34 @@ const APPS = {
       'No location access and no contacts. Skata only sees a photo you pick or share to it.',
     ],
     permissions: [
-      ['Internet', 'to store your board and keep it in step with your partner\'s phone.'],
+      ['Internet', 'to sign in, and after that to store your board and keep it in step with your ' +
+        'partner\'s phone.'],
       ['Notifications', 'to show reminders and your partner\'s urgent items.'],
       ['Microphone', 'to turn what you say into an item, only while the mic in the Add sheet is on.'],
       ['Run at startup', 'to set your reminders again after your phone restarts.'],
     ],
-    rightsLocal: 'Deleting an item in the app deletes it from the server. Delete account in Settings ' +
-                 'removes your account and everything you hold. It appears once your board is kept ' +
-                 'with Google. Uninstalling Skata does not delete anything from the server.',
+    rightsLocal: 'Until you sign in with Google, your items are only on your phone: deleting one in ' +
+                 'the app deletes it, and uninstalling Skata removes the rest. After you sign in, ' +
+                 'deleting an item in the app deletes it from the server. Delete account in Settings ' +
+                 'removes your account and everything you hold. It appears once you have signed in. ' +
+                 'Uninstalling Skata does not delete anything from the server.',
     children: 'Skata is not directed at children under 13.',
-    deleteLede: 'Skata stores your board on a server, so this page matters more than it does for my ' +
-                'other apps. You can do almost all of this yourself, in the app.',
+    deleteLede: 'Skata stores your board on a server once you sign in with Google, so this page ' +
+                'matters more than it does for my other apps. You can do almost all of this ' +
+                'yourself, in the app.',
     deleteHeading: 'Your items and account — delete them yourself, right now',
-    deleteIntro: 'Do this before you uninstall. Uninstalling Skata does not delete anything from the ' +
-                 'server. If you never kept your board with Google, nothing ties it to you, so I ' +
-                 'cannot find it afterwards.',
+    deleteIntro: 'If you never signed in with Google, everything is on your phone only, I hold ' +
+                 'nothing, and uninstalling Skata deletes it. If you did sign in, do this before you ' +
+                 'uninstall, because uninstalling Skata does not delete anything from the server.',
     deleteLocal: [
       ['One item', 'delete it in the app. It is gone from the server at once, for both of you.'],
       ['A board you share', 'choose Leave board in Settings. Things you shared stay with your partner.'],
       ['Your account and everything you hold', 'choose Delete account in Settings. You confirm with ' +
-        'Google first. It appears once your board is kept with Google.'],
-      ['A board you never kept with Google', 'delete its items in the app. There is no account to ' +
-        'delete.'],
+        'Google first. It appears once you have signed in with Google.'],
+      ['A board you never signed in with', 'delete its items in the app, or uninstall Skata. It is only ' +
+        'on your phone and there is no account to delete.'],
     ],
-    requestWhy: 'Use this if you can no longer open the app and your board was kept with Google. ' +
+    requestWhy: 'Use this if you can no longer open the app and you had signed in with Google. ' +
                 'Your Google email is how I find it. Fill this in and the text it produces is ' +
                 'everything I need.',
   },
