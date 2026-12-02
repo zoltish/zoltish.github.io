@@ -94,8 +94,9 @@ const PROCESSORS = {
     receives: 'Once you sign in with Google to back up or share your board: your board, meaning the ' +
               'items you add, with their photos, checklists, dates and assignees, the board\'s name, ' +
               'and the name you give yourself, together with your Google name, email address and ' +
-              'profile picture link. Before you sign in, none of that leaves your phone. A push token ' +
-              'for your phone is registered with Firebase\'s push service from the first launch.',
+              'profile picture link. Before you sign in, none of that leaves your phone. A random ' +
+              'Firebase identifier for your install and a push token for your phone are registered ' +
+              'with Firebase\'s push service from the first launch.',
     why: 'To store your board, keep two phones in step, restore your board on a new phone, and tell ' +
          'your partner about an item.',
     basis: 'Your board, account and push token are processed to provide the app you asked for. A ' +
@@ -530,7 +531,8 @@ const APPS = {
           'a board back on a new phone. This policy explains what is stored, who can see it, and how ' +
           'to delete it.',
     localIntro: '<p>Until you sign in with Google, everything in Skata stays on your phone and is not ' +
-                'sent to me or to anyone else. That covers:</p>',
+                'sent to me. What you say to the mic is the one exception, described below. Here is ' +
+                'what stays:</p>',
     local: [
       'Your board, items and photos. Signing in is what sends them to the server, so using Skata alone ' +
         'never does.',
