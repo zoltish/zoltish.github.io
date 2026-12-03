@@ -524,11 +524,13 @@ const APPS = {
     account: true,
     processors: ['firebase'],
     recipients: ['googlespeech'],
-    lede: 'Unlike my other apps, Skata stores what you add on a server, because that is what lets two ' +
-          'phones share a board and what brings a board back on a new phone. This policy explains ' +
-          'what is stored, who can see it, and how to delete it.',
-    localIntro: '<p>Most of Skata lives on the server, as described below. Only these things stay on ' +
-                'your phone alone:</p>',
+    lede: 'Used alone, Skata keeps what you add on your phone. Once you sign in with Google, it stores ' +
+          'your board on a server, because that is what lets two phones share a board and what brings ' +
+          'a board back on a new phone. This policy explains what is stored, who can see it, and how ' +
+          'to delete it.',
+    localIntro: '<p>Until you sign in with Google, everything you add stays on your phone. After that, ' +
+                'your board lives on the server, as described below. These things always stay on your ' +
+                'phone alone:</p>',
     local: [
       'Your settings, such as the look you picked.',
       'The reminders set on your phone, and an offline copy of your board.',
@@ -537,10 +539,10 @@ const APPS = {
                 'copy of it.</p>',
     sections: [{
       title: 'Your account',
-      body: 'You do not need to sign up to use Skata alone. The app creates a random, anonymous ' +
-            'identifier for your install and stores your board under it. To share a board, you keep ' +
-            'it with Google. That links your Google account to the identifier, so you can sign in ' +
-            'on a new phone and get your board back.',
+      body: 'You do not need to sign up to use Skata alone. A solo board, its items and its photos ' +
+            'stay on your phone and nothing is sent to the server. To share a board, you sign in with ' +
+            'Google. Only then does your board, with its items and photos, move to the server under ' +
+            'your Google account, so you can sign in on a new phone and get it back.',
     }, {
       title: 'Who can see your board',
       body: 'Your partner sees everything on a shared board, and your name. Items you mark as private ' +
@@ -549,8 +551,8 @@ const APPS = {
             'service to their phone. Your data is encrypted in transit and at rest, but it is not ' +
             'end-to-end encrypted. As the developer, I have technical access to it.',
     }],
-    leaveIntro: 'Everything you add to Skata goes to a provider acting on my behalf. Unlike my other ' +
-                'apps, this includes what you have added.',
+    leaveIntro: 'Once you sign in with Google, everything you add to Skata goes to a provider acting on ' +
+                'my behalf. Unlike my other apps, this includes what you have added.',
     recipientsIntro: 'One more thing goes from your phone directly to Google, if you use the mic, ' +
                      'rather than through me or anyone working for me.',
     notDo: [
@@ -564,23 +566,24 @@ const APPS = {
       ['Microphone', 'to turn what you say into an item, only while the mic in the Add sheet is on.'],
       ['Run at startup', 'to set your reminders again after your phone restarts.'],
     ],
-    rightsLocal: 'Deleting an item in the app deletes it from the server. Delete account in Settings ' +
-                 'removes your account and everything you hold. It appears once your board is kept ' +
-                 'with Google. Uninstalling Skata does not delete anything from the server.',
+    rightsLocal: 'If you never signed in with Google, your board is only on your phone, and uninstalling ' +
+                 'Skata deletes it. After sign-in, deleting an item in the app deletes it from the ' +
+                 'server, and Delete account in Settings removes your account and everything you hold. ' +
+                 'Uninstalling Skata does not delete anything from the server.',
     children: 'Skata is not directed at children under 13.',
-    deleteLede: 'Skata stores your board on a server, so this page matters more than it does for my ' +
-                'other apps. You can do almost all of this yourself, in the app.',
+    deleteLede: 'Once you sign in with Google, Skata stores your board on a server, so this page matters ' +
+                'more than it does for my other apps. You can do almost all of this yourself, in the app.',
     deleteHeading: 'Your items and account — delete them yourself, right now',
-    deleteIntro: 'Do this before you uninstall. Uninstalling Skata does not delete anything from the ' +
-                 'server. If you never kept your board with Google, nothing ties it to you, so I ' +
-                 'cannot find it afterwards.',
+    deleteIntro: 'If you signed in with Google, do this before you uninstall. Uninstalling Skata does not ' +
+                 'delete anything from the server. If you never signed in, your board was never sent ' +
+                 'to the server, and uninstalling deletes it.',
     deleteLocal: [
       ['One item', 'delete it in the app. It is gone from the server at once, for both of you.'],
       ['A board you share', 'choose Leave board in Settings. Things you shared stay with your partner.'],
       ['Your account and everything you hold', 'choose Delete account in Settings. You confirm with ' +
-        'Google first. It appears once your board is kept with Google.'],
-      ['A board you never kept with Google', 'delete its items in the app. There is no account to ' +
-        'delete.'],
+        'Google first. It appears once you have signed in with Google.'],
+      ['A board you never kept with Google', 'uninstall Skata. It lives only on your phone, so there ' +
+        'is nothing on the server to delete.'],
     ],
     requestWhy: 'Use this if you can no longer open the app and your board was kept with Google. ' +
                 'Your Google email is how I find it. Fill this in and the text it produces is ' +
