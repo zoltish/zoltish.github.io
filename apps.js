@@ -3,7 +3,7 @@
 //
 // Text fields may contain inline HTML (links, <strong>); the pages insert them as such.
 
-const UPDATED = '25 November 2026';
+const UPDATED = '5 December 2026';
 const AUTHOR = 'Zoltan Demant';
 const CONTACT = 'info@progression.app';
 const CONTACT_LINK = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
@@ -522,7 +522,8 @@ const APPS = {
     thing: 'items',
     made: 'added',
     account: true,
-    processors: ['firebase'],
+    product: 'Skata Pro',
+    processors: ['firebase', 'crashlytics', 'revenuecat'],
     recipients: ['googlespeech'],
     lede: 'Used alone, Skata keeps what you add on your phone. Once you sign in with Google, it stores ' +
           'your board on a server, because that is what lets two phones share a board and what brings ' +
@@ -550,18 +551,25 @@ const APPS = {
             'item is urgent or assigned to your partner, its text goes through Google\'s push ' +
             'service to their phone. Your data is encrypted in transit and at rest, but it is not ' +
             'end-to-end encrypted. As the developer, I have technical access to it.',
+    }, {
+      title: 'Skata Pro',
+      body: 'RevenueCat checks your Skata Pro purchase under the random identifier Skata uses for your ' +
+            'board, not one for your installation, so Pro follows your board to a new phone. It gets ' +
+            'no name and no email.',
     }],
-    leaveIntro: 'Once you sign in with Google, everything you add to Skata goes to a provider acting on ' +
-                'my behalf. Unlike my other apps, this includes what you have added.',
+    leaveIntro: 'A crash report, if the app breaks, and a record of a Skata Pro purchase, if you buy it, ' +
+                'go to providers acting on my behalf whether or not you sign in. Once you sign in with ' +
+                'Google, everything you add to Skata goes to a provider too. Unlike my other apps, this ' +
+                'includes what you have added.',
     recipientsIntro: 'One more thing goes from your phone directly to Google, if you use the mic, ' +
                      'rather than through me or anyone working for me.',
     notDo: [
       'No analytics or usage tracking.',
-      'No crash reporting.',
       'No location access and no contacts. Skata only sees a photo you pick or share to it.',
     ],
     permissions: [
-      ['Internet', 'to store your board and keep it in step with your partner\'s phone.'],
+      ['Internet', 'to store your board and keep it in step with your partner\'s phone, to check your ' +
+        'Skata Pro purchase, and to send a crash report.'],
       ['Notifications', 'to show reminders and your partner\'s urgent items.'],
       ['Microphone', 'to turn what you say into an item, only while the mic in the Add sheet is on.'],
       ['Run at startup', 'to set your reminders again after your phone restarts.'],
