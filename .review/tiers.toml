@@ -1,5 +1,4 @@
 check = ["true"]
-auto_merge = false
 
 [[red]]
 name = "Legal"
