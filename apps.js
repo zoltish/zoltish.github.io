@@ -3,7 +3,7 @@
 //
 // Text fields may contain inline HTML (links, <strong>); the pages insert them as such.
 
-const UPDATED = '5 December 2026';
+const UPDATED = '9 December 2026';
 const AUTHOR = 'Zoltan Demant';
 const CONTACT = 'info@progression.app';
 const CONTACT_LINK = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
@@ -536,8 +536,11 @@ const APPS = {
       'Your settings, such as the look you picked.',
       'The reminders set on your phone, and an offline copy of your board.',
     ],
-    localOutro: '<p>Android\'s device backup is switched off for Skata. Your phone\'s backup holds no ' +
-                'copy of it.</p>',
+    localOutro: '<p>If you have device backup switched on in your Android settings, Android also backs ' +
+                'up a board you never kept with Google: its items, its photos and the board itself. That ' +
+                'backup goes to your own Google account under Google\'s terms, not mine, and it is what ' +
+                'brings the board back on a new phone. You control it from Android\'s backup settings, ' +
+                'and I never see it.</p>',
     sections: [{
       title: 'Your account',
       body: 'You do not need to sign up to use Skata alone. A solo board, its items and its photos ' +
@@ -574,9 +577,9 @@ const APPS = {
       ['Microphone', 'to turn what you say into an item, only while the mic in the Add sheet is on.'],
       ['Run at startup', 'to set your reminders again after your phone restarts.'],
     ],
-    rightsLocal: 'If you never signed in with Google, your board is only on your phone, and uninstalling ' +
-                 'Skata deletes it. After sign-in, deleting an item in the app deletes it from the ' +
-                 'server, and Delete account in Settings removes your account and everything you hold. ' +
+    rightsLocal: 'If you never signed in with Google, your board is only on your phone and in your own ' +
+                 'device backup. Uninstalling Skata deletes it from the phone. After sign-in, deleting ' +
+                 'an item in the app deletes it from the server, and Delete account in Settings removes your account and everything you hold. ' +
                  'Uninstalling Skata does not delete anything from the server.',
     children: 'Skata is not directed at children under 13.',
     deleteLede: 'Once you sign in with Google, Skata stores your board on a server, so this page matters ' +
@@ -584,14 +587,17 @@ const APPS = {
     deleteHeading: 'Your items and account — delete them yourself, right now',
     deleteIntro: 'If you signed in with Google, do this before you uninstall. Uninstalling Skata does not ' +
                  'delete anything from the server. If you never signed in, your board was never sent ' +
-                 'to the server, and uninstalling deletes it.',
+                 'to the server. Uninstalling deletes it from the phone, and a device backup copy is ' +
+                 'yours to manage.',
     deleteLocal: [
       ['One item', 'delete it in the app. It is gone from the server at once, for both of you.'],
       ['A board you share', 'choose Leave board in Settings. Things you shared stay with your partner.'],
       ['Your account and everything you hold', 'choose Delete account in Settings. You confirm with ' +
         'Google first. It appears once you have signed in with Google.'],
-      ['A board you never kept with Google', 'uninstall Skata. It lives only on your phone, so there ' +
-        'is nothing on the server to delete.'],
+      ['A board you never kept with Google', 'uninstall Skata. It lives only on your phone and its ' +
+        'backup, so there is nothing on the server to delete.'],
+      ['The device backup', 'if Android backed Skata up to your Google account, that copy is managed ' +
+        'from your Google account\'s backup settings. I have no access to it.'],
     ],
     requestWhy: 'Use this if you can no longer open the app and your board was kept with Google. ' +
                 'Your Google email is how I find it. Fill this in and the text it produces is ' +
