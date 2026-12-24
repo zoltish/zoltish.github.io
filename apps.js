@@ -383,13 +383,13 @@ const APPS = {
     processors: ['revenuecat'],
     recipients: ['metno'],
     lede: 'Glimt reads your calendar, your approximate location and your Health Connect data to decide ' +
-          'what the widget shows. It is read and kept on your device, and Android can back up your settings ' +
-          'to your own Google account. Two things go to someone else — a ' +
+          'what the widget shows. It is read and kept on your device, and Android can back up past weather ' +
+          'and its approximate location to your own Google account. Two things go to someone else — a ' +
           'rounded location, sent to a public weather service to get a forecast, and a record that you ' +
           'bought Pro, held by the service that handles the purchase — and this policy explains both in full.',
     localIntro: '<p>Glimt reads data that already lives on your device to choose what the widget shows. ' +
                 'None of it is transmitted to me, and apart from the rounded location described under ' +
-                '&ldquo;What does leave your device&rdquo; and the parts Android backs up, described under ' +
+                '&ldquo;What does leave your device&rdquo; and what Android itself copies, described under ' +
                 '&ldquo;Android\'s own backup&rdquo;, none of it is transmitted to anyone else. ' +
                 'Health Connect data is read only if you have bought Pro. Here is what it reads, and ' +
                 'what it keeps:</p>',
@@ -424,20 +424,23 @@ const APPS = {
                 'server of mine holding it.</p>',
     sections: [{
       title: 'Android\'s own backup',
-      body: 'Glimt allows Android to include some of its data in the device backup, if you have device ' +
-            'backup switched on in your Android settings. That covers your settings, the calendars you ' +
-            'switched off, the saved approximate location, the forecast and past weather, and whether you ' +
-            'bought Pro. The backup goes to your own Google account under Google\'s terms, not mine, and it ' +
-            'is what brings your settings back on a new phone. Android copies the same data when you move ' +
-            'straight from one phone to another. The copied Health Connect data and the decision log are ' +
-            'left out of both. You control the backup from Android\'s backup settings, and I never see it.',
+      body: 'If you have device backup switched on in your Android settings, Android copies a small part of ' +
+            'Glimt\'s data to your own Google account: the past weather Glimt has recorded, the approximate ' +
+            'location it is for, and a random code that tells Glimt when a copy came from another phone. ' +
+            'Your settings, the copied Health Connect data and the decision log are left out, so after a ' +
+            'restore from your Google account you set Glimt up again. That backup is held under Google\'s ' +
+            'terms, not mine. When you move straight from one phone to another, Android copies ' +
+            'everything on the list above to your new phone, the Health Connect data and the decision ' +
+            'log included. You control both from Android\'s settings, and I never see either.',
     }, {
       title: 'Health Connect data',
       body: 'Glimt asks Health Connect for read access to sleep, exercise, steps, resting heart rate and heart ' +
             'rate variability, and, if you allow it, to read in the background so the widget stays ' +
             'current without you opening the app. It uses that data for one purpose: to show you the ' +
-            'sleep, workout, steps and heart rate cards on your own widget. It stays on your device. It is not ' +
-            'shared with anyone, not transferred off your device, not sold, not used for advertising, ' +
+            'sleep, workout, steps and heart rate cards on your own widget. It stays on your device, and is ' +
+            'left out of the backup to your Google account. The one exception is a move to a new phone, when ' +
+            'Android can copy it straight to that phone. It is not shared with anyone, not sold, ' +
+            'not used for advertising, ' +
             'including interest-based advertising, not disclosed to data brokers, and not used to ' +
             'assess credit or for lending. Glimt\'s use of Health Connect data follows Google Play\'s ' +
             'User Data policy and its additional requirements for Health Connect. Reading Health Connect ' +
@@ -476,7 +479,7 @@ const APPS = {
       'No analytics, no usage tracking and no crash reporting. If the app breaks, a short technical ' +
         'note stays in the decision log on your device and is not sent anywhere.',
       'No contacts, no photos, no microphone, no camera, and no precise or background location.',
-      'No Health Connect data is shared, transferred off your device, sold, or used for advertising.',
+      'No Health Connect data is shared, backed up to your Google account, sold, or used for advertising.',
     ],
     permissions: [
       ['Internet and network state', 'to fetch the weather forecast from MET Norway, and to check, buy or ' +
@@ -505,8 +508,9 @@ const APPS = {
                 'request. This page is honest about which is which: the purchase record at RevenueCat is ' +
                 'the one thing I can delete on request, and the rounded location went to MET Norway.',
     deleteHeading: 'What Glimt holds — delete it yourself, right now',
-    deleteIntro: 'Everything Glimt stores itself lives on your own device, with your settings also in your own ' +
-                 'Android backup if you have it switched on. None of it is sent to me. There ' +
+    deleteIntro: 'Everything Glimt stores itself lives on your own device, with past weather and its ' +
+                 'approximate location also in your own Android backup if you have it switched on. ' +
+                 'None of it is sent to me. There ' +
                  'is no account and no server copy of it, so there is nothing for me to delete and no ' +
                  'request to make for this part.',
     deleteLocal: [
