@@ -383,12 +383,14 @@ const APPS = {
     processors: ['revenuecat'],
     recipients: ['metno'],
     lede: 'Glimt reads your calendar, your approximate location and your Health Connect data to decide ' +
-          'what the widget shows. All of it is read and kept on your device. Two things leave it — a ' +
+          'what the widget shows. It is read and kept on your device, and Android can back up your settings ' +
+          'to your own Google account. Two things go to someone else — a ' +
           'rounded location, sent to a public weather service to get a forecast, and a record that you ' +
           'bought Pro, held by the service that handles the purchase — and this policy explains both in full.',
     localIntro: '<p>Glimt reads data that already lives on your device to choose what the widget shows. ' +
                 'None of it is transmitted to me, and apart from the rounded location described under ' +
-                '&ldquo;What does leave your device&rdquo;, none of it is transmitted to anyone else. ' +
+                '&ldquo;What does leave your device&rdquo; and the parts Android backs up, described under ' +
+                '&ldquo;Android\'s own backup&rdquo;, none of it is transmitted to anyone else. ' +
                 'Health Connect data is read only if you have bought Pro. Here is what it reads, and ' +
                 'what it keeps:</p>',
     local: [
@@ -419,9 +421,17 @@ const APPS = {
         'so the widget can work without a network connection.',
     ],
     localOutro: '<p>There is no account, no sign-up and no sync. I cannot see any of this, and there is no ' +
-                'server of mine holding it. Glimt is excluded from Android\'s backup, so none of it is ' +
-                'copied to your Google account.</p>',
+                'server of mine holding it.</p>',
     sections: [{
+      title: 'Android\'s own backup',
+      body: 'Glimt allows Android to include some of its data in the device backup, if you have device ' +
+            'backup switched on in your Android settings. That covers your settings, the calendars you ' +
+            'switched off, the saved approximate location, the forecast and past weather, and whether you ' +
+            'bought Pro. The backup goes to your own Google account under Google\'s terms, not mine, and it ' +
+            'is what brings your settings back on a new phone. Android copies the same data when you move ' +
+            'straight from one phone to another. The copied Health Connect data and the decision log are ' +
+            'left out of both. You control the backup from Android\'s backup settings, and I never see it.',
+    }, {
       title: 'Health Connect data',
       body: 'Glimt asks Health Connect for read access to sleep, exercise, steps, resting heart rate and heart ' +
             'rate variability, and, if you allow it, to read in the background so the widget stays ' +
@@ -488,17 +498,21 @@ const APPS = {
             'nothing in it is a substitute for a qualified clinician.',
     }],
     rightsLocal: 'Nothing Glimt holds on your device needs a request: uninstalling it, or clearing its ' +
-                 'storage in Android\'s settings, removes everything it stores. Only the purchase record at ' +
+                 'storage in Android\'s settings, removes everything it stores on the phone. A device backup copy ' +
+                 'is yours to manage in your Google account. Only the purchase record at ' +
                  'RevenueCat can be deleted on request.',
     deleteLede: 'Glimt keeps what it reads on your device and sends none of it to me, so none of it needs a ' +
                 'request. This page is honest about which is which: the purchase record at RevenueCat is ' +
                 'the one thing I can delete on request, and the rounded location went to MET Norway.',
     deleteHeading: 'What Glimt holds — delete it yourself, right now',
-    deleteIntro: 'Everything Glimt stores itself lives on your own device and is never sent to me. There ' +
+    deleteIntro: 'Everything Glimt stores itself lives on your own device, with your settings also in your own ' +
+                 'Android backup if you have it switched on. None of it is sent to me. There ' +
                  'is no account and no server copy of it, so there is nothing for me to delete and no ' +
                  'request to make for this part.',
     deleteLocal: [
-      ['Everything', 'uninstall Glimt. Android removes the app\'s data with it.'],
+      ['Everything on this phone', 'uninstall Glimt. Android removes the app\'s data with it.'],
+      ['The device backup', 'if Android backed Glimt up to your Google account, that copy is managed ' +
+        'from your Google account\'s backup settings. I have no access to it.'],
       ['Everything, keeping the app', 'in Android\'s settings open Apps, then Glimt, then Storage, and ' +
         'choose Clear storage. That removes the saved location, the forecast, the copied Health Connect ' +
         'readings, the decision log and your settings.'],
