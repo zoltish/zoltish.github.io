@@ -369,13 +369,16 @@ const APPS = {
       body: 'Tideline records what you tell it. It does not diagnose, treat, or advise, and nothing in ' +
             'it is a substitute for a qualified clinician.',
     }],
+    rightsLocal: 'Your check-ins need no request: deleting one in the app deletes it from your phone, and ' +
+                 'uninstalling Tideline removes them all from it. If you have device backup switched on, a copy ' +
+                 'can stay in your Google account. That copy is yours to manage there.',
     deleteIntro: 'Everything you create in Tideline lives on your own device, and in your own Android backup if ' +
                  'you have it switched on. It is never sent to me. There is no account and no copy on a ' +
                  'server of mine, so there is nothing for me to delete and no request to make.',
     deleteLede: 'Most of what Tideline holds is not held by anyone but you, so most of it needs no ' +
                 'request at all. This page is honest about which is which.',
     deleteLocal: [
-      ['One entry', 'open it in the app and delete it. It is gone immediately.'],
+      ['One entry', 'open it in the app and delete it. It is gone from your phone immediately.'],
       ['Everything on this phone', 'uninstall Tideline. Android removes the app\'s data with it.'],
       ['The device backup', 'if Android backed Tideline up to your Google account, that copy is managed ' +
         'from your Google account\'s backup settings. I have no access to it.'],
