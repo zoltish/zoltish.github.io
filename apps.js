@@ -154,14 +154,14 @@ const PROCESSORS = {
   anthropic: {
     name: 'Anthropic (Claude API)',
     policy: 'https://www.anthropic.com/legal/privacy',
-    receives: 'If you use the AI features, the titles of new transactions, together with the names of your ' +
-              'categories, sent through my server. No account numbers, balances, your name or any user ' +
-              'identifier. My server does not keep the titles or the results.',
+    receives: 'If you use the AI features, the titles of new transactions, and whether money came in or went ' +
+              'out, together with the names of your categories, sent through my server. No amounts, account ' +
+              'numbers, balances, your name or any user identifier. My server does not keep the titles or the results.',
     why: 'To clean up each transaction title and suggest a category for it.',
     basis: 'Transaction titles are processed to provide the AI features you chose to use. If you stop ' +
            'using them, no transaction titles are sent to Anthropic.',
     deletes: {
-      what: 'Transaction titles and category names sent to the AI features',
+      what: 'Transaction titles, whether money came in or went out, and category names sent to the AI features',
       who: 'Anthropic, on my behalf',
       when: 'Not linked to you, so I cannot find them. Ask Anthropic under its privacy policy',
     },
@@ -674,12 +674,12 @@ const APPS = {
             'device and does not keep it.',
     }, {
       title: 'AI features',
-      body: 'If you use the AI features, the app sends the titles of new transactions, together with the ' +
-            'names of your categories, through my server to Anthropic\'s Claude API. Claude returns a ' +
-            'cleaned-up title and a suggested category for each transaction. I do not send account ' +
-            'numbers, balances, your name or any user identifier, and my server does not keep the ' +
-            'titles or the results. If you stop using the AI features, no transaction titles are sent ' +
-            'to Anthropic.',
+      body: 'If you use the AI features, the app sends the titles of new transactions, and whether ' +
+            'money came in or went out, together with the names of your categories, through my server to ' +
+            'Anthropic\'s Claude API. Claude returns a cleaned-up title and a suggested category for each ' +
+            'transaction. Claude does not receive amounts, account numbers, balances, your name or any ' +
+            'user identifier, and my server does not keep the titles or the results. If you stop ' +
+            'using the AI features, no transaction titles are sent to Anthropic.',
     }, {
       title: 'Purchases',
       body: 'Subscriptions are purchased through Google Play and managed with RevenueCat, which receive ' +
