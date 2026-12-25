@@ -92,9 +92,10 @@ const PROCESSORS = {
             'messages run on Google\'s global systems, which may process data in the United States ' +
             'and other countries.',
     receives: 'Your board: the items you add, with their photos, checklists, dates and assignees, the ' +
-              'board\'s name, and the name you give yourself. A random identifier for your install and ' +
-              'a push token for your phone. If you keep your board with Google, your Google name, ' +
-              'email address and profile picture link.',
+              'board\'s name, and the name you give yourself. If you keep your board with Google, your ' +
+              'Google name, email address and profile picture link. From the first launch, Google\'s ' +
+              'push service gets a random identifier for your install and a push token for your phone. ' +
+              'Nothing you add is sent before you sign in, unless you use the mic.',
     why: 'To store your board, keep two phones in step, restore your board on a new phone, and tell ' +
          'your partner about an item.',
     basis: 'Your board, account and push token are processed to provide the app you asked for. A ' +
@@ -109,7 +110,7 @@ const PROCESSORS = {
     },
     fields: [
       { key: 'email', label: 'The Google email your board is kept with', hint: 'This is how I find ' +
-        'your board. It is the address shown beside "Kept with" in Settings.' },
+        'your board. It is the address shown under "Backed up" in Settings.' },
     ],
     rights: 'your board and your account',
   },
