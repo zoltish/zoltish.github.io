@@ -325,15 +325,26 @@ const APPS = {
     made: 'logged',
     product: 'the premium report',
     processors: ['revenuecat', 'crashlytics'],
-    lede: 'The symptoms you log are the most sensitive thing this app holds, and they never leave ' +
-          'your device. This policy explains that in full, and is honest about the two things that do ' +
-          'leave it.',
+    lede: 'The symptoms you log are the most sensitive thing this app holds. They stay on your device, ' +
+          'and in the Android backup in your own Google account if you have that switched on. They never ' +
+          'reach me. This policy explains that in full, and is honest about the two things I do receive.',
+    localIntro: '<p>Everything you create in Tideline is stored on your device and is never transmitted to me ' +
+                'or to anyone working for me. Android can copy it to your own Google account or to your new ' +
+                'phone, as described under &ldquo;Android\'s own backup&rdquo;. That includes:</p>',
     local: [
       'Your check-ins — what you logged, the date, the 1–10 severity, and any note you wrote.',
       'The check-in types you create, including their names and colors.',
       'Your settings, including your reminder time and week start.',
     ],
     sections: [{
+      title: 'Android\'s own backup',
+      body: 'Tideline allows Android to include its data in the device backup, if you have device backup ' +
+            'switched on in your Android settings. That covers your check-ins with their notes, your ' +
+            'check-in types and your settings. The backup goes to your own Google account under Google\'s ' +
+            'terms, not mine, and it is what brings your history back on a new phone. Android copies the ' +
+            'same data when you move straight from one phone to another. You control the backup from ' +
+            'Android\'s backup settings, and I never see it.',
+    }, {
       title: 'Backups you make yourself',
       body: 'Tideline can save a copy of everything you have logged to a file. That file is written ' +
             'wherever you choose to put it, and from that point it is in your hands — if you place it ' +
@@ -358,11 +369,19 @@ const APPS = {
       body: 'Tideline records what you tell it. It does not diagnose, treat, or advise, and nothing in ' +
             'it is a substitute for a qualified clinician.',
     }],
+    rightsLocal: 'Your check-ins need no request: deleting one in the app deletes it from your phone, and ' +
+                 'uninstalling Tideline removes them all from it. If you have device backup switched on, a copy ' +
+                 'can stay in your Google account. That copy is yours to manage there.',
+    deleteIntro: 'Everything you create in Tideline lives on your own device, and in your own Android backup if ' +
+                 'you have it switched on. It is never sent to me. There is no account and no copy on a ' +
+                 'server of mine, so there is nothing for me to delete and no request to make.',
     deleteLede: 'Most of what Tideline holds is not held by anyone but you, so most of it needs no ' +
                 'request at all. This page is honest about which is which.',
     deleteLocal: [
-      ['One entry', 'open it in the app and delete it. It is gone immediately.'],
-      ['Everything', 'uninstall Tideline. Android removes the app\'s data with it.'],
+      ['One entry', 'open it in the app and delete it. It is gone from your phone immediately.'],
+      ['Everything on this phone', 'uninstall Tideline. Android removes the app\'s data with it.'],
+      ['The device backup', 'if Android backed Tideline up to your Google account, that copy is managed ' +
+        'from your Google account\'s backup settings. I have no access to it.'],
       ['A backup file you made', 'that file is wherever you put it. Delete it the way you would ' +
         'delete any other file; I have no copy and no way to reach it.'],
     ],
