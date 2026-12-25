@@ -3,7 +3,7 @@
 //
 // Text fields may contain inline HTML (links, <strong>); the pages insert them as such.
 
-const UPDATED = '9 December 2026';
+const UPDATED = '25 December 2026';
 const AUTHOR = 'Zoltan Demant';
 const CONTACT = 'info@progression.app';
 const CONTACT_LINK = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
