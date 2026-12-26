@@ -273,10 +273,10 @@ const APPS = {
     }],
     thing: 'presets',          // plural: what the user creates
     made: 'built',             // past participle: what the user did to create it
-    product: 'Pro',            // what Play sells inside the app
+    product: 'Premium',        // what Play sells inside the app
     processors: ['revenuecat', 'crashlytics'],
     lede: 'The timers you build stay on your device. Two things leave it — a record that you bought ' +
-          'Pro, if you do, and a crash report, if the app breaks — and this policy explains both in full.',
+          'Premium, if you do, and a crash report, if the app breaks — and this policy explains both in full.',
     local: [
       'Your presets — the groups and intervals you build, their names, lengths, colours and repeat counts.',
       'The alert you give each interval — a vibration, a sound, both, or neither.',
@@ -294,7 +294,7 @@ const APPS = {
       'No location access, no contacts, no photos, no microphone, no health or sensor data.',
     ],
     permissions: [
-      ['Internet', 'to check your Pro purchase and to send a crash report.'],
+      ['Internet', 'to check your Premium purchase and to send a crash report.'],
       ['Notifications', 'to show the running timer as an ongoing notification.'],
       ['Foreground service', 'so a timer you started keeps counting, and keeps signalling each ' +
         'interval, while the screen is off or you are in another app.'],
